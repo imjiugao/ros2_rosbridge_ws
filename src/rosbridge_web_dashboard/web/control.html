@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1113">
+  <title>机器人手柄</title>
+  <link rel="stylesheet" href="control.css">
+</head>
+<body>
+  <main class="controller">
+    <header class="control-header">
+      <div class="brand"><span class="brand-mark">R2</span><div><strong>机器人手柄</strong><small>BASE_LINK / CMD_VEL</small></div></div>
+      <div class="connection"><span id="connection-state"><i></i>未连接</span><button id="fullscreen-button" class="icon-button" title="全屏" aria-label="全屏">⛶</button><button id="connect-button">连接</button></div>
+    </header>
+
+    <section class="telemetry" aria-label="实时状态">
+      <div><small>线速度 X</small><strong id="vx">0.00</strong><em>m/s</em></div>
+      <div><small>线速度 Y</small><strong id="vy">0.00</strong><em>m/s</em></div>
+      <div><small>角速度 Z</small><strong id="wz">0.00</strong><em>rad/s</em></div>
+    </section>
+
+    <section class="joystick-area">
+      <div class="joystick-column">
+        <div class="joystick-title"><span>旋转</span><small>左摇杆 · Z轴</small></div>
+        <div class="joystick" id="rotation-stick" data-stick="rotation" aria-label="左摇杆，控制机器人旋转">
+          <div class="crosshair"></div><div class="stick-base"></div><div class="stick-knob"></div>
+        </div>
+        <div class="axis-hint"><span>左转</span><span>右转</span></div>
+      </div>
+      <div class="joystick-column">
+        <div class="joystick-title"><span>全向移动</span><small>右摇杆 · BASE_LINK</small></div>
+        <div class="joystick" id="move-stick" data-stick="move" aria-label="右摇杆，控制机器人全向移动">
+          <div class="crosshair"></div><div class="stick-base"></div><div class="stick-knob"></div>
+        </div>
+        <div class="axis-hint"><span>横移左</span><span>横移右</span></div>
+      </div>
+    </section>
+
+    <section class="bottom-bar">
+      <div class="speed-control"><label for="speed">最大速度</label><input id="speed" type="range" min="0.1" max="1.5" step="0.1" value="1.0"><output id="speed-value">1.00 m/s</output></div>
+      <div class="speed-control"><label for="turn-speed">最大旋转</label><input id="turn-speed" type="range" min="0.2" max="2.5" step="0.1" value="1.5"><output id="turn-speed-value">1.50 rad/s</output></div>
+      <button id="stop-button" class="stop-button">停止</button>
+    </section>
+    <p class="status-line"><span id="command-state">待命</span><span>松开摇杆自动停止</span></p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/roslib@1/build/roslib.min.js"></script>
+  <script src="control.js"></script>
+</body>
+</html>

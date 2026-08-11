@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROS 机器人控制台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">R2</span>
+      <div>
+        <h1>ROS 机器人控制台</h1>
+        <p>实时遥测与运动控制</p>
+      </div>
+    </div>
+    <div class="connection-panel">
+      <a class="controller-link" href="control.html">手机手柄</a>
+      <label for="bridge-url">ROSBRIDGE</label>
+      <input id="bridge-url" type="text" value="" spellcheck="false">
+      <button id="connect-button" class="button primary">连接</button>
+      <span id="connection-state" class="status offline"><i></i>未连接</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="metrics" aria-label="机器人状态">
+      <article class="metric">
+        <span class="metric-label">线速度</span>
+        <strong id="linear-value">0.00</strong>
+        <span class="unit">m/s</span>
+      </article>
+      <article class="metric">
+        <span class="metric-label">角速度</span>
+        <strong id="angular-value">0.00</strong>
+        <span class="unit">rad/s</span>
+      </article>
+      <article class="metric position-metric">
+        <span class="metric-label">位置</span>
+        <div><span>X</span><strong id="x-value">0.00</strong><span>Y</span><strong id="y-value">0.00</strong></div>
+      </article>
+      <article class="metric battery-metric">
+        <span class="metric-label">电池</span>
+        <strong id="battery-value">--</strong><span class="unit">%</span>
+        <div class="battery-track"><i id="battery-fill"></i></div>
+      </article>
+    </section>
+
+    <section class="workspace">
+      <div class="map-panel">
+        <div class="panel-heading">
+          <div><span class="eyebrow">ODOMETRY</span><h2>运动轨迹</h2></div>
+          <button id="clear-button" class="icon-button" title="清除轨迹" aria-label="清除轨迹">↺</button>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="trajectory-canvas"></canvas>
+          <div class="map-legend"><span><i class="robot-dot"></i>机器人</span><span><i class="path-line"></i>轨迹</span></div>
+          <div class="scale">1 m</div>
+        </div>
+      </div>
+
+      <aside class="control-panel">
+        <div class="panel-heading">
+          <div><span class="eyebrow">CMD_VEL</span><h2>运动控制</h2></div>
+          <span id="command-state" class="command-state">待命</span>
+        </div>
+
+        <div class="control-group">
+          <div class="control-label"><label for="linear-speed">线速度</label><output id="linear-output">0.50 m/s</output></div>
+          <input id="linear-speed" type="range" min="0.1" max="1.5" step="0.1" value="0.5">
+        </div>
+        <div class="control-group">
+          <div class="control-label"><label for="angular-speed">角速度</label><output id="angular-output">1.00 rad/s</output></div>
+          <input id="angular-speed" type="range" min="0.2" max="2.5" step="0.1" value="1">
+        </div>
+
+        <div class="drive-pad" aria-label="方向控制">
+          <button data-linear="1" data-angular="0" aria-label="前进">↑</button>
+          <button data-linear="0" data-angular="1" aria-label="左转">←</button>
+          <button id="stop-button" class="stop" aria-label="停止">■</button>
+          <button data-linear="0" data-angular="-1" aria-label="右转">→</button>
+          <button data-linear="-1" data-angular="0" aria-label="后退">↓</button>
+        </div>
+        <p class="keyboard-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 控制方向，<kbd>空格</kbd> 停止</p>
+        <button id="emergency-button" class="emergency">紧急停止</button>
+
+        <div class="topic-monitor">
+          <h3>话题监视</h3>
+          <div><span><i id="odom-pulse"></i>/odom</span><code id="odom-rate">0 Hz</code></div>
+          <div><span><i id="battery-pulse"></i>/battery_state</span><code id="battery-rate">0 Hz</code></div>
+          <div><span><i id="cmd-pulse"></i>/cmd_vel</span><code>publish</code></div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer><span>ROS 2 / ROSLIBJS</span><span id="last-message">等待遥测数据</span></footer>
+  <script src="https://cdn.jsdelivr.net/npm/roslib@1/build/roslib.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
